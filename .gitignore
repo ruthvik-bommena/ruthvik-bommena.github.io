@@ -2,3 +2,5 @@ _site
 .sass-cache
 .jekyll-metadata
 Gemfile.lock
+# local backup of the old Jekyll site (not published)
+_old_site_backup/
