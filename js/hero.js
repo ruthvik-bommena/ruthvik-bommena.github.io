@@ -118,6 +118,8 @@
   <use href="#p4" id="t4" class="trail lav"/>
   <text x="905" y="268" text-anchor="middle" class="lbl">Servicing agents</text>
 
+  <g id="sig2" opacity="0"><line stroke="#cfc6ff" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/><circle r="7" fill="none" stroke="#7d6cf0" stroke-width="3"/></g>
+  <g id="sig3" opacity="0"><line stroke="#cfc6ff" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/><circle r="7" fill="none" stroke="#7d6cf0" stroke-width="3"/></g>
   ${agent('ag1', true)}${agent('ag2', true)}${agent('ag3', true)}${agent('ag4', false)}
   <circle id="ko2" r="46" fill="#ff7a6b" fill-opacity=".08" stroke="#ff7a6b" stroke-width="1.6" stroke-dasharray="6 5"/>
   <circle id="ko3" r="46" fill="#ff7a6b" fill-opacity=".08" stroke="#ff7a6b" stroke-width="1.6" stroke-dasharray="6 5"/>
@@ -139,6 +141,16 @@
     const L = P.map(p => p.getTotalLength());
     R.forEach((r, k) => r.style.strokeDasharray = `${f(L[k])} ${f(L[k] + 10)}`);
     const T = 10000, lag = [0, 1800, 3400, 3800];
+    // beacon ranging: two short signal bursts between a telescope beacon and agents 2 and 3 on approach
+    const G = [null, host.querySelector('#sig2'), host.querySelector('#sig3'), null];
+    const B = [null, [1060, 628], [1215, 580], null];
+    G.forEach((g, k) => {
+      if (!g) return;
+      const c = g.querySelector('circle');
+      c.setAttribute('cx', B[k][0]); c.setAttribute('cy', B[k][1]);
+      g.querySelector('line').setAttribute('x1', B[k][0]); g.querySelector('line').setAttribute('y1', B[k][1]);
+    });
+    const bursts = [[0.26, 0.36], [0.42, 0.52]];
     const ease = u => u < 0.5 ? 2 * u * u : 1 - ((-2 * u + 2) ** 2) / 2;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -157,6 +169,18 @@
         if (K[k]) {
           K[k].setAttribute('cx', f(pt.x)); K[k].setAttribute('cy', f(pt.y));
           K[k].setAttribute('opacity', A[k].getAttribute('opacity'));
+        }
+        if (G[k]) {
+          let on = 0, u = 0;
+          for (const [a, b] of bursts) if (ph >= a && ph <= b) { u = (ph - a) / (b - a); on = Math.sin(Math.PI * u); }
+          G[k].setAttribute('opacity', f(on));
+          if (on > 0) {
+            const ln = G[k].querySelector('line'), c = G[k].querySelector('circle');
+            ln.setAttribute('x2', f(pt.x)); ln.setAttribute('y2', f(pt.y));
+            ln.style.strokeDashoffset = f(-((t / 25) % 13));
+            c.setAttribute('r', f(7 + 30 * u));
+            c.setAttribute('opacity', f(1 - u));
+          }
         }
         if (k === 3) continue;
         // the segment appears when the agent arrives and stays until the cycle restarts
