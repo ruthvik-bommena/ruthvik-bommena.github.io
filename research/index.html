@@ -43,6 +43,7 @@
 .ob h3{font-size:21px}
 .ob p{color:var(--soft);font-size:15.5px;margin-bottom:10px}
 .ob .when{font-size:14px;color:var(--dim);margin-bottom:8px}
+.ob .dsfig{margin:4px 0 18px}
 @media (max-width:820px){.other{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -59,7 +60,7 @@
   <div class="wrap">
     <div class="kicker">Research</div>
     <h1>Optimal guidance, navigation and control for spacecraft</h1>
-    <p class="lead">My research spans trajectory optimization, indirect optimal control, relative navigation and machine learning for numerical continuation. My PhD research brought these together for multi-agent in-space servicing and assembly, and I have applied the same tools to lunar return trajectories at ISRO and to a Sun-Earth L1 mission concept at NASA JPL.</p>
+    <p class="lead">My research spans trajectory optimization, indirect optimal control, relative navigation and machine learning for numerical continuation. My PhD brought these together for multi-agent in-space servicing and assembly. The same tools also carried over to lunar return trajectories at ISRO and to a Sun-Earth L1 mission concept at NASA JPL.</p>
     <nav class="toc scroll" aria-label="Sections">
       <a href="#six-dof" style="--c:var(--teal)">6-DOF optimization</a><a href="#swarms" style="--c:var(--coral)">Path constraints</a><a href="#assembly" style="--c:var(--gold)">Time-varying structures</a><a href="#navigation" style="--c:var(--lav)">Relative navigation</a><a href="#learning" style="--c:var(--sky)">Learned continuation</a><a href="#mission">NASA JPL and ISRO</a><a href="#more">Collaborations</a>
     </nav>
@@ -82,7 +83,7 @@
     <div>
       <div class="tag">Coupled 6-DOF motion</div>
       <h2>Coupled 6-DOF indirect trajectory optimization</h2>
-      <p>A servicing agent has to reach its target position with the right attitude, with thrusters aimed so the plume never impinges on the target. I couple the translational and rotational dynamics in one indirect optimal control problem, so position and attitude are optimized together instead of in separate loops.</p><p>The framework covers agents that use reaction wheels for attitude control, minimizing fuel for translation and torque for rotation, and agents that rely on thrusters alone, where the same thrusters produce force and torque.</p>
+      <p>A servicing agent has to reach its target position with the right attitude, with thrusters aimed so the plume never impinges on the target. This work couples the translational and rotational dynamics in one indirect optimal control problem, so position and attitude are optimized together instead of in separate loops.</p><p>The framework covers agents that use reaction wheels for attitude control, minimizing fuel for translation and torque for rotation, and agents that rely on thrusters alone, where the same thrusters produce force and torque.</p>
       <h4 class="adv">Advancements</h4>
       <ul class="advl"><li>Translational and rotational motion solved as a single indirect optimal control problem with at least local optimality of the full 6-DOF trajectory.</li><li>Translation expressed in the inertial frame and attitude in the body frame, with no frame conversions needed between the two.</li><li>Thruster-based 6-DOF formulation with a throttle homotopy that recovers optimal solutions after thruster failures.</li></ul>
       <div class="papers"><div><a href="https://doi.org/10.1016/j.actaastro.2025.08.052" target="_blank" rel="noopener">Path-Constrained Optimal 6-DOF Motion for Multi-Agent In-Space Servicing and Assembly</a>, <i>Acta Astronautica</i>, 2025</div><div><a href="https://doi.org/10.2514/1.G009349" target="_blank" rel="noopener">Optimal 6-DOF Control for Servicing and Assembly at Sun-Earth L2</a>, <i>Journal of Guidance, Control, and Dynamics</i>, 2026</div></div>
@@ -95,7 +96,7 @@
     <div>
       <div class="tag">Path constraints</div>
       <h2>Path-constrained multi-agent trajectory optimization</h2>
-      <p>When several agents operate around the same target they must keep a minimum separation at all times. I enforce this as a hard state inequality path constraint directly inside the indirect formulation, smoothed with a hyperbolic tangent and tightened through continuation.</p><p>The method is demonstrated for simultaneous and staggered departures in a halo orbit near Sun-Earth L2 and extended to full 6-DOF motion. For the Sun-Earth problem I also developed a target-relative form of the circular restricted three-body problem.</p>
+      <p>When several agents operate around the same target they must keep a minimum separation at all times. This requirement is enforced as a hard state inequality path constraint directly inside the indirect formulation, smoothed with a hyperbolic tangent and tightened through continuation.</p><p>The method is demonstrated for simultaneous and staggered departures in a halo orbit near Sun-Earth L2 and extended to full 6-DOF motion. A target-relative form of the circular restricted three-body problem was also developed for the Sun-Earth problem.</p>
       <h4 class="adv">Advancements</h4>
       <ul class="advl"><li>Anti-collision enforced as a hard path constraint in the indirect method with no additional states and a single arc, so the problem size does not grow with the constraints.</li><li>Target-relative CRTBP model with a frame center shifted to L2 and rescaled distance units for robust convergence near Sun-Earth L2.</li><li>Extension to coupled 6-DOF multi-agent motion, recognized with the <a href="https://www.space-flight.org/docs/Breakwell/Breakwell_winners.html#:~:text=Ruthvik%20Bommena%2C%20University%20of%20Illinois%20Urbana%2DChampaign%2C%20%22Path%2DConstrained%20Optimal%206%2DDOF%20Motion%20for%20Multi%2DAgent%20In%2Dspace%20Servicing%20and%20Assembly%22" target="_blank" rel="noopener">John V. Breakwell Award</a>.</li></ul>
       <div class="papers"><div><a href="https://doi.org/10.1007/s40295-024-00470-7" target="_blank" rel="noopener">Indirect Trajectory Optimization with Path Constraints for Multi-Agent Proximity Operations</a>, <i>The Journal of the Astronautical Sciences</i>, 2024</div><div><a href="https://doi.org/10.1016/j.actaastro.2025.08.052" target="_blank" rel="noopener">Path-Constrained Optimal 6-DOF Motion for Multi-Agent In-Space Servicing and Assembly</a>, <i>Acta Astronautica</i>, 2025</div></div>
@@ -108,7 +109,7 @@
     <div>
       <div class="tag">Time-varying structures</div>
       <h2>Optimal attitude control of a time-varying space structure</h2>
-      <p>While a telescope is assembled its mass, center of mass and inertia change with every module. I use the thrusters of servicing agents attached to the structure as distributed actuators to control its attitude through every assembly phase.</p><p>The controller accounts for the changing mass properties, pauses all thrusting while agents relocate, and keeps the mirror outside a Sun keep-out cone, all within one indirect optimal control problem.</p>
+      <p>While a telescope is assembled its mass, center of mass and inertia change with every module. The thrusters of servicing agents attached to the structure act as distributed actuators that control its attitude through every assembly phase.</p><p>The controller accounts for the changing mass properties, pauses all thrusting while agents relocate, and keeps the mirror outside a Sun keep-out cone, all within one indirect optimal control problem.</p>
       <h4 class="adv">Advancements</h4>
       <ul class="advl"><li>Attached servicing agents used as distributed attitude actuators for a structure under assembly.</li><li>Smooth time-triggered functions that model time-varying mass properties and enforce no-thrust intervals inside the indirect formulation.</li><li>Sun keep-out angular constraint enforced as a hard path constraint on the attitude motion.</li></ul>
       <div class="papers"><div><a href="https://doi.org/10.2514/1.G009349" target="_blank" rel="noopener">Optimal 6-DOF Control for Servicing and Assembly at Sun-Earth L2</a>, <i>Journal of Guidance, Control, and Dynamics</i>, 2026</div></div>
@@ -121,7 +122,7 @@
     <div>
       <div class="tag">Relative navigation</div>
       <h2>Fault-tolerant beacon placement for relative navigation</h2>
-      <p>Relative navigation near a large structure is limited by occlusion and by the field of view of each sensor. I model line of sight against the structure as a union of ellipsoids, use conical and pyramidal fields of view, and estimate the agent state with a continuous-discrete extended Kalman filter from range measurements.</p><p>Beacons move along rails on the structure, and their placement is optimized for the worst case navigation error over a tube of reference trajectories, with a formulation that stays robust when a beacon fails.</p>
+      <p>Relative navigation near a large structure is limited by occlusion and by the field of view of each sensor. Line of sight against the structure is modeled as a union of ellipsoids, sensors have conical and pyramidal fields of view, and a continuous-discrete extended Kalman filter estimates the agent state from range measurements.</p><p>Beacons move along rails on the structure, and their placement is optimized for the worst case navigation error over a tube of reference trajectories, with a formulation that stays robust when a beacon fails.</p>
       <h4 class="adv">Advancements</h4>
       <ul class="advl"><li>Continuous rail parameterization of beacon locations that makes the placement problem suitable for gradient-based optimization.</li><li>Line of sight and field of view constraints built directly into the estimation and placement loop.</li><li>Worst case (high percentile) error objective over a trajectory tube, with a failure-robust formulation for the loss of any single beacon.</li></ul>
       <div class="papers"><div><a href="https://doi.org/10.1016/j.actaastro.2026.07.004" target="_blank" rel="noopener">Fault-Tolerant Beacon Placement Optimization with Line-of-Sight and Field-of-View Constraints for Robust Relative Navigation</a>, <i>Acta Astronautica</i>, 2026</div></div>
@@ -134,7 +135,7 @@
     <div>
       <div class="tag">Learned continuation</div>
       <h2>Reinforcement learning for adaptive homotopy continuation</h2>
-      <p>Indirect trajectory optimization relies on homotopy continuation, which deforms an easy problem into the hard one through a sequence of solutions. The continuation step size is usually tuned by hand, and a poor choice either fails or wastes computation.</p><p>I train Soft Actor-Critic agents that choose the step size inside natural parameter, pseudo-arclength and Moore-Penrose continuation from what the solver observes at each step, and test them on many revolution low thrust transfers from GTO to GEO with J2 and eclipses.</p>
+      <p>Indirect trajectory optimization relies on homotopy continuation, which deforms an easy problem into the hard one through a sequence of solutions. The continuation step size is usually tuned by hand, and a poor choice either fails or wastes computation.</p><p>Reinforcement learning agents, trained with algorithms such as Soft Actor-Critic, choose the step size inside natural parameter, pseudo-arclength and Moore-Penrose continuation from what the solver observes at each step. The policies were tested on many revolution low thrust transfers from GTO to GEO with J2 and eclipses.</p>
       <h4 class="adv">Advancements</h4>
       <ul class="advl"><li>Continuation step size posed as a learned, state-dependent decision inside classical predictor-corrector methods.</li><li>Policies trained on a small set of problems that generalize across a large library of low thrust transfers.</li><li>Transfer without retraining to a high-fidelity spherical harmonic gravity model with eclipse constraints.</li></ul>
       <div class="papers"><div><a href="https://doi.org/10.1016/j.ast.2026.114214" target="_blank" rel="noopener">Adaptive Homotopy Continuation Using Reinforcement Learning for Low-Thrust Trajectory Optimization</a>, <i>Aerospace Science and Technology</i>, 2026</div></div>
@@ -150,13 +151,14 @@
       <div class="ob">
         <div class="when">NASA Jet Propulsion Laboratory, June to December 2026</div>
         <h3>DimSun, a dust cloud near Sun-Earth L1</h3>
-        <p>In JPL's Multi-Agent Robotics Group (358P) I developed optimal guidance and control for the NIAC Phase 1 DimSun mission concept, in which a fleet of spacecraft confines a dust cloud near Sun-Earth L1 to reduce the sunlight reaching Earth. I modeled the cloud and fleet dynamics in the solar radiation pressure perturbed circular restricted three-body problem, with linear stability analysis, quasi-periodic Lissajous orbit design and electrostatic fleet control for confinement.</p>
-        <p>I also designed lunar south pole to Sun-Earth L1 delivery trajectories with launch window searches, delta-v minimization and launch error sensitivity analysis, and sized the cloud with spectrum averaged Mie scattering over candidate grain materials and radii.</p>
+        <figure class="dsfig"><div class="fig dark"><img src="../assets/img/dimsun_concept.webp" alt="Concept artwork of the DimSun mission with the Sun, a dust cloud held near Sun-Earth L1 by a fleet of spacecraft, the Moon and Earth" width="1800" height="1022" loading="lazy" decoding="async"></div><figcaption>DimSun mission concept. Artwork by Volodymyr Vustyansky.</figcaption></figure>
+        <p>In JPL's Multi-Agent Robotics Group (358P), the work focused on optimal guidance and control algorithms for the NIAC Phase 1 <a href="https://www.nasa.gov/directorates/stmd/niac/niac-studies/dimming-the-sun-dimsun-using-controllable-dust-cloud-to-reduce-solar-insolation/" target="_blank" rel="noopener">DimSun</a> mission concept. In this concept, a fleet of spacecraft confines a dust cloud near Sun-Earth L1 to reduce the sunlight reaching Earth. The cloud and fleet dynamics were modeled in the solar radiation pressure perturbed circular restricted three-body problem, with linear stability analysis, quasi-periodic Lissajous orbit design and electrostatic fleet control for confinement.</p>
+        <p>The work also covered lunar south pole to Sun-Earth L1 delivery trajectories with launch window searches, delta-v minimization and launch error sensitivity analysis. The cloud was sized with spectrum averaged Mie scattering over candidate grain materials and radii.</p>
       </div>
       <div class="ob">
         <div class="when">ISRO U R Rao Satellite Centre, 2025</div>
         <h3>Earth return trajectories from lunar orbit</h3>
-        <p>I developed an optimal impulsive trajectory design framework for Earth return missions from lunar orbit, computing minimum delta-v transfers with nonlinear programming under lunar departure, Earth reentry and dynamical constraints, using SPICE ephemerides through MICE.</p>
+        <p>This internship produced an optimal impulsive trajectory design framework for Earth return missions from lunar orbit. It computes minimum delta-v transfers with nonlinear programming under lunar departure, Earth reentry and dynamical constraints, using SPICE ephemerides through MICE.</p>
         <p>A search over all of 2027 identified optimal return windows and delivered validated solution sets for ISRO's upcoming lunar sample return mission planning.</p>
       </div>
     </div>
@@ -171,7 +173,7 @@
       <div class="ob">
         <div class="when">NASA STTR Phase I, 2022 to 2023</div>
         <h3>Assembling telescopes with a swarm</h3>
-        <p>With NASA JPL, Ten One Aerospace and Illinois, I developed optimal guidance and control for satellite swarms assembling large aperture telescopes in cislunar space.</p>
+        <p>A collaboration between NASA JPL, Ten One Aerospace and Illinois on optimal guidance and control algorithms for satellite swarms that assemble large aperture telescopes in cislunar space.</p>
         <a href="https://techport.nasa.gov/projects/125430" target="_blank" rel="noopener">NASA TechPort project page</a>
       </div>
       <div class="ob">
