@@ -70,6 +70,7 @@
     <path id="p1" d="M 735 505 C 800 330, 960 250, 1088 390"/>
     <path id="p2" d="M 735 560 C 860 590, 960 560, 1082 488"/>
     <path id="p3" d="M 735 600 C 850 690, 1000 640, 1124 535"/>
+    <path id="p4" d="M 1088 390 C 1000 425, 870 445, 750 488"/>
   </defs>
   <rect width="1440" height="900" fill="url(#glow)"/>
   <g>${stars}</g>
@@ -111,12 +112,13 @@
   <text x="1200" y="830" text-anchor="middle" class="lbl">Telescope under assembly</text>
 
   <!-- trajectories -->
-  <use href="#p1" class="trail teal"/>
-  <use href="#p2" class="trail coral"/>
-  <use href="#p3" class="trail coral" style="animation-delay:1.2s"/>
+  <use href="#p1" id="t1" class="trail teal"/>
+  <use href="#p2" id="t2" class="trail coral"/>
+  <use href="#p3" id="t3" class="trail coral"/>
+  <use href="#p4" id="t4" class="trail lav"/>
   <text x="905" y="268" text-anchor="middle" class="lbl">Servicing agents</text>
 
-  ${agent('ag1', true)}${agent('ag2', true)}${agent('ag3', true)}
+  ${agent('ag1', true)}${agent('ag2', true)}${agent('ag3', true)}${agent('ag4', false)}
   <circle id="ko2" r="46" fill="#ff7a6b" fill-opacity=".08" stroke="#ff7a6b" stroke-width="1.6" stroke-dasharray="6 5"/>
   <circle id="ko3" r="46" fill="#ff7a6b" fill-opacity=".08" stroke="#ff7a6b" stroke-width="1.6" stroke-dasharray="6 5"/>
   </g>
@@ -127,28 +129,36 @@
     fit();
     addEventListener('resize', fit);
 
-    // move agents along their paths, in sync with the mirror segments they deliver
-    const P = [1, 2, 3].map(i => host.querySelector('#p' + i));
-    const A = [1, 2, 3].map(i => host.querySelector('#ag' + i));
-    const K = [null, host.querySelector('#ko2'), host.querySelector('#ko3')];
+    // move agents along their paths, in sync with the mirror segments they deliver.
+    // Agent 4 is an empty agent flying back to the service vehicle after the first delivery.
+    const P = [1, 2, 3, 4].map(i => host.querySelector('#p' + i));
+    const A = [1, 2, 3, 4].map(i => host.querySelector('#ag' + i));
+    const R = [1, 2, 3, 4].map(i => host.querySelector('#t' + i));
+    const K = [null, host.querySelector('#ko2'), host.querySelector('#ko3'), null];
     const S = ['a1', 'a2', 'a3'].map(c => host.querySelector('.seg.' + c));
     const L = P.map(p => p.getTotalLength());
-    const T = 10000, lag = [0, 1800, 3400];
+    R.forEach((r, k) => r.style.strokeDasharray = `${f(L[k])} ${f(L[k] + 10)}`);
+    const T = 10000, lag = [0, 1800, 3400, 3800];
     const ease = u => u < 0.5 ? 2 * u * u : 1 - ((-2 * u + 2) ** 2) / 2;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const frame = t => {
-      for (let k = 0; k < 3; k++) {
+      for (let k = 0; k < 4; k++) {
         const ph = ((t + lag[k]) % T) / T;         // 0..1 over one cycle
         const go = Math.min(ph / 0.62, 1);          // travel during the first 62 percent
-        const pt = P[k].getPointAtLength(ease(go) * L[k]);
+        const d = ease(go) * L[k];
+        const pt = P[k].getPointAtLength(d);
         const fade = ph < 0.05 ? ph / 0.05 : ph > 0.92 ? (1 - ph) / 0.08 : 1;
-        A[k].setAttribute('transform', `translate(${f(pt.x)} ${f(pt.y)}) scale(.9)`);
+        A[k].setAttribute('transform', `translate(${f(pt.x)} ${f(pt.y)}) scale(${k === 3 ? '-.9 .9' : '.9'})`);
+        // the trail grows behind the agent and fades out near the end of the cycle
+        R[k].style.strokeDashoffset = f(L[k] - d);
+        R[k].setAttribute('opacity', f(0.9 * (ph > 0.88 ? Math.max(0, (1 - ph) / 0.12) : 1)));
         A[k].setAttribute('opacity', f(go >= 1 ? Math.max(0, 1 - (ph - 0.62) / 0.12) : fade));
         if (K[k]) {
           K[k].setAttribute('cx', f(pt.x)); K[k].setAttribute('cy', f(pt.y));
           K[k].setAttribute('opacity', A[k].getAttribute('opacity'));
         }
+        if (k === 3) continue;
         // the segment appears when the agent arrives and stays until the cycle restarts
         const on = ph >= 0.6 ? Math.min(1, (ph - 0.6) / 0.06) * (ph > 0.95 ? (1 - ph) / 0.05 : 1) : 0;
         S[k].setAttribute('opacity', f(on));
