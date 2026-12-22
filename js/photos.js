@@ -7,7 +7,7 @@
     const W = g.getBoundingClientRect().width - 1;
     if (W <= 0) return;
     const gap = parseFloat(getComputedStyle(g).columnGap) || 10;
-    const H = W < 640 ? 200 : W < 1000 ? 300 : 400;
+    const H = W < 640 ? 200 : W < 1000 ? 280 : 380;
     g.querySelectorAll('.br').forEach(x => x.remove());
     const tiles = [...g.children].filter(t => t.matches('a, .pv'));
     // number of rows from the total width the photos need at the target height, so a long or wide set
@@ -16,16 +16,18 @@
     const n = tiles.length;
     const total = tiles.reduce((s, t) => s + ratio(t), 0);
     // at least two photos per row, so a phone never shows a lone photo on its own line
-    const k = Math.min(Math.max(1, Math.floor(n / 2)), Math.max(1, Math.round(total * H / W + 0.15)));
+    // never more than five photos in a row on a wide screen, four on a medium one, three on a phone
+    const most = W < 640 ? 3 : W < 1000 ? 4 : 5;
+    const k = Math.min(Math.max(1, Math.floor(n / 2)), Math.max(Math.ceil(n / most), Math.round(total * H / W)));
     const base = Math.floor(n / k), extra = n % k;
     let at = 0;
     for (let j = 0; j < k; j++) {
       const row = tiles.slice(at, at + base + (j >= k - extra ? 1 : 0));
       at += row.length;
       const sum = row.reduce((s, t) => s + ratio(t), 0);
-      // fill the width; a lone row of two or three photos stops at 1.2x the target height, and the big
-      // first row of a longer section may grow to 1.75x so it still spans the page
-      const cap = (k === 1 ? 1.2 : 1.75) * H;
+      // fill the width, but no row grows past 1.2x the target height (two or three photo sections,
+      // and the bigger first row of a longer section); a capped row sits centered
+      const cap = 1.2 * H;
       const h = Math.floor(Math.min((W - gap * (row.length - 1)) / sum, cap) * 100) / 100;
       for (const t of row) {
         t.style.flex = 'none';
