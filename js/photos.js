@@ -15,33 +15,54 @@
     // (bigger) rows come first, so the first photos posted, the best ones, are shown largest
     const n = tiles.length;
     const total = tiles.reduce((s, t) => s + ratio(t), 0);
-    // at least two photos per row, so a phone never shows a lone photo on its own line
-    // never more than five photos in a row on a wide screen, four on a medium one, three on a phone
-    const most = W < 640 ? 3 : W < 1000 ? 4 : 5;
-    const k = Math.min(Math.max(1, Math.floor(n / 2)), Math.max(Math.ceil(n / most), Math.round(total * H / W)));
-    const base = Math.floor(n / k), extra = n % k;
+    const cap = 1.2 * H;
+    let counts;
+    // a section can fix its own rows (data-rows, e.g. "2,3") on screens wider than a phone
+    if (g.dataset.rows && W >= 640) {
+      counts = g.dataset.rows.split(',').map(Number);
+    } else {
+      // number of rows from the total width the photos need at the target height, never more than five
+      // photos a row on a wide screen, four on a medium one, three on a phone, and at least two a row.
+      // When rows differ in size the shorter (bigger) rows come first, so the first photos posted,
+      // the best ones, are shown largest
+      const most = W < 640 ? 3 : W < 1000 ? 4 : 5;
+      const k = Math.min(Math.max(1, Math.floor(n / 2)), Math.max(Math.ceil(n / most), Math.round(total * H / W)));
+      const base = Math.floor(n / k), extra = n % k;
+      counts = Array.from({ length: k }, (_, j) => base + (j >= k - extra ? 1 : 0));
+    }
+    const rows = [];
     let at = 0;
-    for (let j = 0; j < k; j++) {
-      const row = tiles.slice(at, at + base + (j >= k - extra ? 1 : 0));
-      at += row.length;
-      const sum = row.reduce((s, t) => s + ratio(t), 0);
-      // fill the width, but no row grows past 1.2x the target height (two or three photo sections,
-      // and the bigger first row of a longer section); a capped row sits centered
-      const cap = 1.2 * H;
-      const h = Math.floor(Math.min((W - gap * (row.length - 1)) / sum, cap) * 100) / 100;
+    for (const c of counts) { rows.push(tiles.slice(at, at + c)); at += c; }
+    // the height that makes each row span the width
+    const fill = rows.map(row => (W - gap * (row.length - 1)) / row.reduce((s, t) => s + ratio(t), 0));
+    let hs;
+    if (g.dataset.rows && W >= 640 && 'same' in g.dataset) {
+      // every photo the same size
+      const h = Math.min(cap, ...fill);
+      hs = rows.map(() => h);
+    } else if (g.dataset.rows && W >= 640 && g.dataset.first) {
+      // first row a set step bigger than the rows below it
+      hs = fill.map(f => Math.min(f, cap));
+      hs[0] = Math.min(fill[0], Math.min(...hs.slice(1)) * parseFloat(g.dataset.first));
+    } else {
+      // fill the width, but no row grows past 1.2x the target height; a capped row sits centered
+      hs = fill.map(f => Math.min(f, cap));
+    }
+    rows.forEach((row, j) => {
+      const h = Math.floor(hs[j] * 100) / 100;
       for (const t of row) {
         t.style.flex = 'none';
         t.style.width = Math.floor(ratio(t) * h * 100) / 100 + 'px';
         t.style.height = h + 'px';
       }
       // hard line break so a row that is narrower than the page never pulls photos up from the next row
-      if (j < k - 1) {
+      if (j < rows.length - 1) {
         const br = document.createElement('i');
         br.className = 'br';
         br.setAttribute('aria-hidden', 'true');
         row[row.length - 1].after(br);
       }
-    }
+    });
   };
   const all = () => grids.forEach(lay);
   all();
