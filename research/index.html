@@ -55,7 +55,7 @@
   <div class="wrap">
     <a class="brand" href="../">Ruthvik Bommena</a>
     <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
-    <nav class="nav" id="nav"><a href="../">Home</a><a href="../research/" aria-current="page">Research</a><a href="../publications/">Publications</a><a href="../experience/">Experience</a><a href="../projects/">Projects</a><a href="../news/">News</a><a class="cv" href="../assets/pdf/RuthvikBommena_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+    <nav class="nav" id="nav"><a href="../">Home</a><a href="../research/" aria-current="page">Research</a><a href="../publications/">Publications</a><a href="../experience/">Experience</a><a href="../projects/">Projects</a><a href="../news/">News</a><a class="cv" href="../assets/pdf/RuthvikBommena_CV.pdf" target="_blank" rel="noopener" title="Open my CV (PDF) in a new tab" aria-label="CV, opens a PDF in a new tab"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span>CV</span><small>PDF</small></a></nav>
   </div>
 </header>
 <main>
@@ -151,19 +151,20 @@
     <div class="kicker">Research and internships</div>
     <h2>Work at NASA JPL and ISRO</h2>
     <div class="other">
-      <div class="ob">
+      <div class="ob" id="jpl">
         <div class="when">NASA Jet Propulsion Laboratory, June to December 2026</div>
         <h3>DimSun, a dust cloud near Sun-Earth L1</h3>
         <figure class="dsfig"><div class="fig dark"><img src="../assets/img/dimsun_concept.webp" alt="Concept artwork of the DimSun mission with the Sun, a dust cloud held near Sun-Earth L1 by a fleet of spacecraft, the Moon, and Earth" width="1800" height="1022" loading="lazy" decoding="async"></div><figcaption>DimSun mission concept. Artwork by Volodymyr Vustyansky.</figcaption></figure>
-        <p>In JPL's Multi-Agent Robotics Group (358P), the work focused on optimal guidance and control algorithms for the NIAC Phase 1 <a href="https://www.nasa.gov/directorates/stmd/niac/niac-studies/dimming-the-sun-dimsun-using-controllable-dust-cloud-to-reduce-solar-insolation/" target="_blank" rel="noopener">DimSun</a> mission concept. In this concept, a fleet of spacecraft confines a dust cloud near Sun-Earth L1 to reduce the sunlight reaching Earth. The cloud and fleet dynamics were modeled in the solar radiation pressure perturbed CRTBP, with linear stability analysis, quasi-periodic Lissajous orbit design, and electrostatic fleet control for confinement.</p>
-        <p>The work also covered lunar south pole to Sun-Earth L1 delivery trajectories with launch window searches, delta-v minimization, and launch error sensitivity analysis. The cloud was sized with spectrum averaged Mie scattering over candidate grain materials and radii.</p>
+        <p>As a Graduate Fellow and Visiting Researcher in JPL's Multi-Agent Robotics Group (358P), I developed optimal guidance and control algorithms for the NIAC Phase 1 <a href="https://www.nasa.gov/directorates/stmd/niac/niac-studies/dimming-the-sun-dimsun-using-controllable-dust-cloud-to-reduce-solar-insolation/" target="_blank" rel="noopener">DimSun</a> mission concept. In this concept, a fleet of spacecraft confines a dust cloud of lunar regolith near Sun-Earth L1 to reduce the sunlight reaching Earth.</p>
+        <p>I sized the cloud by coupling spectrum averaged Mie scattering optics with the solar radiation pressure perturbed CRTBP, and compared candidate grain materials to choose a baseline design. I analyzed the passive stability of the cloud with linear and nonlinear analysis and quasi-periodic Lissajous orbits, which showed why the cloud needs active confinement.</p>
+        <p>I also compared architectures for delivering dust from the lunar south pole and designed the delivery trajectories, with launch window searches, delta-v minimization, and launch error sensitivity analysis. For confinement, I developed an electrostatic fleet control strategy and verified it with long duration simulations of the cloud, including how the cloud can be removed by switching the fleet off.</p>
       </div>
-      <div class="ob">
+      <div class="ob" id="isro">
         <div class="when">ISRO U R Rao Satellite Centre, 2025</div>
         <h3>Earth return trajectories from lunar orbit</h3>
         <figure class="dsfig"><div class="fig"><img src="../assets/img/isro_eci.webp" alt="Three dimensional plot of an Earth return trajectory from the Moon in the Earth-centered inertial frame, with the Moon's orbit shown as a dashed line" width="1600" height="1185" loading="lazy" decoding="async"></div><figcaption>Earth return leg from lunar orbit in the Earth-centered inertial frame.</figcaption></figure>
-        <p>This internship produced an optimal impulsive trajectory design framework for Earth return missions from lunar orbit. It computes minimum delta-v transfers with nonlinear programming under lunar departure, Earth reentry, and dynamical constraints, using SPICE ephemerides through MICE.</p>
-        <p>A search over all of 2027 identified optimal return windows and delivered validated solution sets for ISRO's upcoming lunar sample return mission planning.</p>
+        <p>As a Flight Dynamics Intern at the U R Rao Satellite Centre, I developed an optimal impulsive trajectory design framework for Earth return missions from lunar orbit. I propagated Earth return legs backward from a fixed reentry interface and optimized the lunar departure legs with nonlinear programming under lunar departure, Earth reentry, and dynamical constraints, using SPICE ephemerides through MICE.</p>
+        <p>I used primer vector theory to verify that every transfer satisfies the necessary conditions for optimality. A coarse search over all of 2027, followed by finer searches around the best windows, identified low cost return opportunities for ISRO's lunar sample return mission planning.</p>
       </div>
     </div>
   </div>

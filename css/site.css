@@ -54,14 +54,16 @@ li{margin-bottom:.35em}
 .nav{display:flex;gap:4px;align-items:center}
 .nav a{color:var(--soft);font-size:15.5px;font-weight:500;padding:9px 12px;border-radius:10px}
 .nav a:hover,.nav a[aria-current]{color:var(--ink);background:var(--bg3);text-decoration:none}
-.nav a.cv{color:#06201d;background:var(--teal);margin-left:6px}
+.nav a.cv{display:inline-flex;align-items:center;gap:7px;margin-left:6px}
+.nav a.cv small{font-size:11px;font-weight:600;letter-spacing:.05em;line-height:1;padding:3px 6px;border:1px solid var(--line);border-radius:6px;color:var(--dim)}
+.nav a.cv:hover small{border-color:var(--teal);color:var(--teal)}
 .menu{display:none;width:46px;height:46px;border:1px solid var(--line);background:transparent;border-radius:12px;color:var(--ink);font-size:22px;cursor:pointer}
 @media (max-width:900px){
   .menu{display:grid;place-items:center}
   .nav{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px max(5vw,18px) 20px;background:var(--bg2);border-bottom:1px solid var(--line);display:none}
   .nav.open{display:flex}
   .nav a{padding:12px 14px;font-size:17px}
-  .nav a.cv{margin:6px 0 0;text-align:center}
+  .nav a.cv{margin:6px 0 0}
 }
 
 /* page header for inner pages */

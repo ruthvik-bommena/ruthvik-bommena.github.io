@@ -70,7 +70,7 @@
     <path id="p1" d="M 735 505 C 800 330, 960 250, 1088 390"/>
     <path id="p2" d="M 735 560 C 860 590, 960 560, 1082 488"/>
     <path id="p3" d="M 735 600 C 850 690, 1000 640, 1124 535"/>
-    <path id="p4" d="M 1088 390 C 1000 425, 870 445, 750 488"/>
+    <path id="p4" d="M 1088 390 C 1010 340, 860 370, 750 488"/>
   </defs>
   <rect width="1440" height="900" fill="url(#glow)"/>
   <g>${stars}</g>
@@ -118,8 +118,8 @@
   <use href="#p4" id="t4" class="trail lav"/>
   <text x="905" y="268" text-anchor="middle" class="lbl">Servicing agents</text>
 
-  <g id="sig2" opacity="0"><line stroke="#cfc6ff" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/><circle r="7" fill="none" stroke="#7d6cf0" stroke-width="3"/></g>
-  <g id="sig3" opacity="0"><line stroke="#cfc6ff" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/><circle r="7" fill="none" stroke="#7d6cf0" stroke-width="3"/></g>
+  <g id="sig2" opacity="0"><line stroke="#e06666" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/><circle r="7" fill="none" stroke="#d24b4b" stroke-width="3"/></g>
+  <g id="sig3" opacity="0"><line stroke="#e06666" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/><circle r="7" fill="none" stroke="#d24b4b" stroke-width="3"/></g>
   ${agent('ag1', true)}${agent('ag2', true)}${agent('ag3', true)}${agent('ag4', false)}
   <circle id="ko2" r="46" fill="#ff7a6b" fill-opacity=".08" stroke="#ff7a6b" stroke-width="1.6" stroke-dasharray="6 5"/>
   <circle id="ko3" r="46" fill="#ff7a6b" fill-opacity=".08" stroke="#ff7a6b" stroke-width="1.6" stroke-dasharray="6 5"/>

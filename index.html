@@ -29,8 +29,8 @@
 @keyframes tw{50%{opacity:.08}}
 #scene .trail{fill:none;stroke-width:3;stroke-linecap:round}
 #scene .teal{stroke:#3fd2c0}#scene .coral{stroke:#ff7a6b}#scene .lav{stroke:#a99bff}
-#scene .beacons circle{fill:#a99bff;stroke:#fff;stroke-width:2;animation:pulse 3.5s ease-in-out infinite}
-@keyframes pulse{50%{fill:#ffffff}}
+#scene .beacons circle{fill:#d24b4b;stroke:#fff;stroke-width:2;animation:pulse 3.5s ease-in-out infinite}
+@keyframes pulse{50%{fill:#f2a3a3}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,17,36,.96) 0%,rgba(10,17,36,.86) 32%,rgba(10,17,36,.1) 62%,rgba(10,17,36,0) 100%);pointer-events:none}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .hero .txt{max-width:560px;padding-block:72px}
@@ -51,7 +51,7 @@
   <div class="wrap">
     <a class="brand" href="./">Ruthvik Bommena</a>
     <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
-    <nav class="nav" id="nav"><a href="./" aria-current="page">Home</a><a href="research/">Research</a><a href="publications/">Publications</a><a href="experience/">Experience</a><a href="projects/">Projects</a><a href="news/">News</a><a class="cv" href="assets/pdf/RuthvikBommena_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+    <nav class="nav" id="nav"><a href="./" aria-current="page">Home</a><a href="research/">Research</a><a href="publications/">Publications</a><a href="experience/">Experience</a><a href="projects/">Projects</a><a href="news/">News</a><a class="cv" href="assets/pdf/RuthvikBommena_CV.pdf" target="_blank" rel="noopener" title="Open my CV (PDF) in a new tab" aria-label="CV, opens a PDF in a new tab"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span>CV</span><small>PDF</small></a></nav>
   </div>
 </header>
 <main>
@@ -124,8 +124,8 @@
 </section>
 <style>
 .jpl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.jpl ul{color:var(--soft);padding-left:1.1em}
-.jpl li::marker{color:var(--gold)}
+.jpl h2 a.hlink{color:inherit}
+.jpl h2 a.hlink:hover{color:var(--gold);text-decoration:none}
 .dsfig{margin:0}
 @media (max-width:820px){.jpl{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -133,13 +133,9 @@
   <div class="wrap jpl">
     <div>
       <div class="kicker" style="color:var(--gold)">NASA JPL, 2026</div>
-      <h2>Optimal guidance and control algorithms for the DimSun mission concept</h2>
-      <p class="lead">From June to December 2026 I was a Graduate Fellow and Visiting Researcher in JPL's Multi-Agent Robotics Group (358P). The work focused on optimal guidance and control algorithms for the NIAC Phase 1 <a href="https://www.nasa.gov/directorates/stmd/niac/niac-studies/dimming-the-sun-dimsun-using-controllable-dust-cloud-to-reduce-solar-insolation/" target="_blank" rel="noopener">DimSun</a> mission concept. In this concept, a fleet of spacecraft confines a dust cloud near Sun-Earth L1 to reduce the sunlight reaching Earth.</p>
-      <ul>
-        <li>Modeled the cloud and fleet dynamics in the circular restricted three-body problem with solar radiation pressure, including linear stability, quasi-periodic Lissajous orbit design, and electrostatic fleet control for confining the cloud.</li>
-        <li>Designed delivery trajectories from the lunar south pole to Sun-Earth L1, with launch window searches, minimum delta-v transfers, and a launch error sensitivity study that sets the required launch precision.</li>
-        <li>Sized the dust cloud with spectrum averaged Mie scattering over candidate grain materials and sizes, tied to where the cloud sits and the force budget of the fleet.</li>
-      </ul>
+      <h2><a class="hlink" href="research/#jpl">DimSun mission concept</a></h2>
+      <p class="lead">From June to December 2026, I was a Graduate Fellow and Visiting Researcher in JPL's Multi-Agent Robotics Group (358P). There I developed optimal guidance and control algorithms for <a href="https://www.nasa.gov/directorates/stmd/niac/niac-studies/dimming-the-sun-dimsun-using-controllable-dust-cloud-to-reduce-solar-insolation/" target="_blank" rel="noopener">DimSun</a>, a NIAC Phase 1 concept that would hold a cloud of lunar dust near Sun-Earth L1 to dim the sunlight reaching Earth. My work covered how big the cloud must be, how to deliver it from the Moon, and how a fleet of spacecraft can keep it in place.</p>
+      <p style="margin-top:24px"><a class="btn" href="research/#jpl">Read about this work</a></p>
     </div>
     <figure class="dsfig"><div class="fig dark"><img src="assets/img/dimsun_concept.webp" alt="Concept artwork of the DimSun mission with the Sun, a dust cloud held near Sun-Earth L1 by a fleet of spacecraft, the Moon, and Earth" width="1800" height="1022" loading="lazy" decoding="async"></div><figcaption>DimSun mission concept. Artwork by Volodymyr Vustyansky.</figcaption></figure>
   </div>
