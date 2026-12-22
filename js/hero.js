@@ -118,8 +118,8 @@
   <use href="#p4" id="t4" class="trail lav"/>
   <text x="905" y="268" text-anchor="middle" class="lbl">Servicing agents</text>
 
-  <g id="sig2" opacity="0"><line stroke="#e06666" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/><circle r="7" fill="none" stroke="#d24b4b" stroke-width="3"/></g>
-  <g id="sig3" opacity="0"><line stroke="#e06666" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/><circle r="7" fill="none" stroke="#d24b4b" stroke-width="3"/></g>
+  <g id="sig2" opacity="0"><line stroke="#ff2020" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/><circle r="7" fill="none" stroke="#ff2020" stroke-width="3"/></g>
+  <g id="sig3" opacity="0"><line stroke="#ff2020" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/><circle r="7" fill="none" stroke="#ff2020" stroke-width="3"/></g>
   ${agent('ag1', true)}${agent('ag2', true)}${agent('ag3', true)}${agent('ag4', false)}
   <circle id="ko2" r="46" fill="#ff7a6b" fill-opacity=".08" stroke="#ff7a6b" stroke-width="1.6" stroke-dasharray="6 5"/>
   <circle id="ko3" r="46" fill="#ff7a6b" fill-opacity=".08" stroke="#ff7a6b" stroke-width="1.6" stroke-dasharray="6 5"/>
