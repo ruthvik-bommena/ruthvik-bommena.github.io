@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#0a1124">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=7222d118">
+<link rel="stylesheet" href="css/site.css?v=c6f643ad">
 <style>
 .hero{position:relative;min-height:min(92vh,860px);display:grid;align-items:center;overflow:hidden;background:#0a1124}
 #scene{position:absolute;inset:0}
@@ -51,7 +51,7 @@
   <div class="wrap">
     <a class="brand" href="./">Ruthvik Bommena</a>
     <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
-    <nav class="nav" id="nav"><a href="./" aria-current="page">Home</a><a href="research/">Research</a><a href="publications/">Publications</a><a href="experience/">Experience</a><a href="projects/">Projects</a><a href="news/">News</a><a class="cv" href="assets/pdf/RuthvikBommena_CV.pdf" target="_blank" rel="noopener" title="Open my CV (PDF) in a new tab" aria-label="CV, opens a PDF in a new tab"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 2.5h8l4.5 4.5v13.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-17a1 1 0 0 1 1-1z" fill="#ffffff" stroke="#e5322d" stroke-width="1.7" stroke-linejoin="round"/><path d="M15 2.5V7h4.5" fill="none" stroke="#e5322d" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 6.5h4M9 9h7.5" stroke="#9aa3b5" stroke-width="1" stroke-linecap="round"/><rect x="2" y="11.5" width="14" height="7.5" rx="1.5" fill="#e5322d"/><text x="9" y="17.3" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="5.8" fill="#ffffff">PDF</text></svg><span>CV</span></a></nav>
+    <nav class="nav" id="nav"><a href="./" aria-current="page">Home</a><a href="research/">Research</a><a href="publications/">Publications</a><a href="experience/">Experience</a><a href="projects/">Projects</a><a href="news/">News</a><a href="photography/">Photography</a><a class="cv" href="assets/pdf/RuthvikBommena_CV.pdf" target="_blank" rel="noopener" title="Open my CV (PDF) in a new tab" aria-label="CV, opens a PDF in a new tab"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 2.5h8l4.5 4.5v13.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-17a1 1 0 0 1 1-1z" fill="#ffffff" stroke="#e5322d" stroke-width="1.7" stroke-linejoin="round"/><path d="M15 2.5V7h4.5" fill="none" stroke="#e5322d" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 6.5h4M9 9h7.5" stroke="#9aa3b5" stroke-width="1" stroke-linecap="round"/><rect x="2" y="11.5" width="14" height="7.5" rx="1.5" fill="#e5322d"/><text x="9" y="17.3" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="5.8" fill="#ffffff">PDF</text></svg><span>CV</span></a></nav>
   </div>
 </header>
 <main>
@@ -228,17 +228,18 @@
   </div>
 </section>
 <style>
-.beyond{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.beyond{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
 .bx{padding:26px;border-radius:20px;background:var(--bg3);border:1px solid var(--line)}
 .bx svg{width:48px;height:48px;margin-bottom:14px}
 .bx h3{font-size:21px}
 .bx p{color:var(--soft);font-size:15.5px;margin:0 0 10px}
-@media (max-width:860px){.beyond{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){.beyond{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.beyond{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band alt" id="beyond">
   <div class="wrap">
     <div class="kicker">Beyond the lab</div>
-    <h2>Things I've built and flown</h2>
+    <h2>Things I've built, flown, and photographed</h2>
     <div class="beyond">
       <div class="bx">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 26l16-3 8-15h5l-4 15 11-2 4-5h3l-2 8 2 8h-3l-4-5-11-2 4 15h-5l-8-15-16-3z" fill="#3fd2c0"/></svg>
@@ -256,6 +257,12 @@
         <h3>Student rocketry</h3>
         <p>With the AIAA chapter at UIC I worked on the structure and fabrication of our competition rockets. Our team took first place in the SRAD 30k category at the 2018 Intercollegiate Rocket Engineering Competition.</p>
         <a href="https://mie.uic.edu/news-stories/engineering-students-blast-to-first-place-at-international-competition/" target="_blank" rel="noopener">Read about the win</a>
+      </div>
+      <div class="bx">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="13" width="40" height="28" rx="5" fill="#5aa9ff"/><path d="M16 13l3-6h10l3 6z" fill="#5aa9ff"/><circle cx="24" cy="27" r="9" fill="#0a1124"/><circle cx="24" cy="27" r="5.5" fill="#a99bff"/><circle cx="37" cy="19" r="2" fill="#0a1124"/></svg>
+        <h3>Photography</h3>
+        <p>I photograph landscapes and night skies on my travels, from national parks across the American West to Vietnam, Cambodia, and Kashmir.</p>
+        <a href="photography/">See the photos</a>
       </div>
     </div>
   </div>
