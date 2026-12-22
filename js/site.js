@@ -19,6 +19,15 @@
     }
   }
 
+  // email links: the address is stored reversed and base64 encoded, and is only built on click
+  for (const a of document.querySelectorAll('a.mail[data-m]')) {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const addr = atob(a.dataset.m).split('').reverse().join('');
+      location.href = 'mailto:' + addr;
+    });
+  }
+
   // videos play only while on screen
   const vids = document.querySelectorAll('video[data-auto]');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
