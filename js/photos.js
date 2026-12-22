@@ -7,26 +7,37 @@
     const W = g.getBoundingClientRect().width - 1;
     if (W <= 0) return;
     const gap = parseFloat(getComputedStyle(g).columnGap) || 10;
-    const H = W < 640 ? 170 : W < 1000 ? 240 : 300;
+    const H = W < 640 ? 200 : W < 1000 ? 300 : 400;
+    g.querySelectorAll('.br').forEach(x => x.remove());
     const tiles = [...g.children].filter(t => t.matches('a, .pv'));
+    // number of rows from the total width the photos need at the target height, so a long or wide set
+    // gets two or more rows instead of one strip of small photos. When rows differ in size the shorter
+    // (bigger) rows come first, so the first photos posted, the best ones, are shown largest
+    const n = tiles.length;
     const total = tiles.reduce((s, t) => s + ratio(t), 0);
-    const k = Math.min(tiles.length, Math.max(1, Math.round(total * H / W)));
-    const rows = [[]];
-    let acc = 0;
-    for (const t of tiles) {
-      const r = ratio(t);
-      if (rows[rows.length - 1].length && rows.length < k && acc + r / 2 > total * rows.length / k) rows.push([]);
-      rows[rows.length - 1].push(t);
-      acc += r;
-    }
-    for (const row of rows) {
+    // at least two photos per row, so a phone never shows a lone photo on its own line
+    const k = Math.min(Math.max(1, Math.floor(n / 2)), Math.max(1, Math.round(total * H / W + 0.15)));
+    const base = Math.floor(n / k), extra = n % k;
+    let at = 0;
+    for (let j = 0; j < k; j++) {
+      const row = tiles.slice(at, at + base + (j >= k - extra ? 1 : 0));
+      at += row.length;
       const sum = row.reduce((s, t) => s + ratio(t), 0);
-      // a short section (two or three photos) is capped so it doesn't grow taller than 1.6x the target
-      const h = Math.floor(Math.min((W - gap * (row.length - 1)) / sum, 1.6 * H) * 100) / 100;
+      // fill the width; a lone row of two or three photos stops at 1.2x the target height, and the big
+      // first row of a longer section may grow to 1.75x so it still spans the page
+      const cap = (k === 1 ? 1.2 : 1.75) * H;
+      const h = Math.floor(Math.min((W - gap * (row.length - 1)) / sum, cap) * 100) / 100;
       for (const t of row) {
         t.style.flex = 'none';
         t.style.width = Math.floor(ratio(t) * h * 100) / 100 + 'px';
         t.style.height = h + 'px';
+      }
+      // hard line break so a row that is narrower than the page never pulls photos up from the next row
+      if (j < k - 1) {
+        const br = document.createElement('i');
+        br.className = 'br';
+        br.setAttribute('aria-hidden', 'true');
+        row[row.length - 1].after(br);
       }
     }
   };
