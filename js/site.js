@@ -46,6 +46,11 @@
     vids.forEach(v => vio.observe(v));
   }
 
+  // no download or save option on videos (the browser's right click menu offers "Save video as")
+  for (const v of document.querySelectorAll('video')) {
+    v.addEventListener('contextmenu', e => e.preventDefault());
+  }
+
   // footer year
   const y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
