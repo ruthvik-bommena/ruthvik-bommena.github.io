@@ -164,6 +164,8 @@
 .tl li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line);margin:0}
 .tl .yr{font-family:var(--head);font-weight:600;color:var(--soft)}
 .tl h4{margin:0 0 2px;font-size:19px}
+.lgh{display:flex;align-items:center;gap:12px}
+.lgh .lg{flex:none;width:30px;height:30px;border-radius:7px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .tl p{margin:0;color:var(--soft);font-size:15.5px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
 @media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -179,11 +181,11 @@
       <div class="kicker">Experience</div>
       <h2>Where I've worked</h2>
       <ul class="tl">
-        <li style="--c:var(--gold)"><span class="yr">2026</span><div><h4>NASA Jet Propulsion Laboratory</h4><p>Graduate Fellow and Visiting Researcher</p></div></li>
-        <li style="--c:var(--teal)"><span class="yr">2023 to Now</span><div><h4>University of Illinois Urbana-Champaign</h4><p>Graduate Research Assistant, <a href="https://woollands.web.illinois.edu/" target="_blank" rel="noopener">COSMOS</a> Lab</p></div></li>
-        <li style="--c:var(--coral)"><span class="yr">2025</span><div><h4>Indian Space Research Organisation (ISRO)</h4><p>Flight Dynamics Intern</p></div></li>
-        <li style="--c:var(--lav)"><span class="yr">2022 to 2026</span><div><h4>University of Illinois Urbana-Champaign</h4><p>Teaching Assistant, AE 402 Orbital Mechanics</p></div></li>
-        <li style="--c:var(--sky)"><span class="yr">2021</span><div><h4>Skyroot Aerospace</h4><p>Mechanical Design Intern</p></div></li>
+        <li style="--c:var(--gold)"><span class="yr">2026</span><div><h4 class="lgh"><img class="lg" src="assets/img/logos/nasa.webp" alt="" width="30" height="30" loading="lazy" decoding="async"><span>NASA Jet Propulsion Laboratory</span></h4><p>Graduate Fellow and Visiting Researcher</p></div></li>
+        <li style="--c:var(--teal)"><span class="yr">2023 to Now</span><div><h4 class="lgh"><img class="lg" src="assets/img/logos/uiuc.webp" alt="" width="30" height="30" loading="lazy" decoding="async"><span>University of Illinois Urbana-Champaign</span></h4><p>Graduate Research Assistant, <a href="https://woollands.web.illinois.edu/" target="_blank" rel="noopener">COSMOS</a> Lab</p></div></li>
+        <li style="--c:var(--coral)"><span class="yr">2025</span><div><h4 class="lgh"><img class="lg" src="assets/img/logos/isro.webp" alt="" width="30" height="30" loading="lazy" decoding="async"><span>Indian Space Research Organisation (ISRO)</span></h4><p>Flight Dynamics Intern</p></div></li>
+        <li style="--c:var(--lav)"><span class="yr">2022 to 2026</span><div><h4 class="lgh"><img class="lg" src="assets/img/logos/uiuc.webp" alt="" width="30" height="30" loading="lazy" decoding="async"><span>University of Illinois Urbana-Champaign</span></h4><p>Teaching Assistant, AE 402 Orbital Mechanics</p></div></li>
+        <li style="--c:var(--sky)"><span class="yr">2021</span><div><h4 class="lgh"><img class="lg" src="assets/img/logos/skyroot.webp" alt="" width="30" height="30" loading="lazy" decoding="async"><span>Skyroot Aerospace</span></h4><p>Mechanical Design Intern</p></div></li>
       </ul>
       <p style="margin-top:24px"><a class="btn" href="experience/">Full experience and education</a></p>
     </div>
