@@ -13,6 +13,7 @@
   --gold:#f4b942;
   --lav:#a99bff;
   --sky:#5aa9ff;
+  --green:#86d48a;
   --max:1240px;
   --head:"Space Grotesk",system-ui,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -21,8 +22,9 @@
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,video,svg{max-width:100%;display:block}
-a{color:var(--teal);text-decoration:none}
-a:hover{text-decoration:underline;text-underline-offset:3px}
+a{color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(63,210,192,.45)}
+a:hover{text-decoration-color:currentColor}
+.btn,.nav a,.brand,.links a,.menu,.rc,.hlink,.award,.cv,.full,.pg a,.skip{text-decoration:none}
 h1,h2,h3,h4{font-family:var(--head);line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
 h1{font-size:clamp(40px,6.4vw,76px);font-weight:700}
 h2{font-size:clamp(30px,3.6vw,46px);font-weight:700}
@@ -37,7 +39,7 @@ li{margin-bottom:.35em}
 .lead{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:62ch}
 .soft{color:var(--soft)}
 .dim{color:var(--dim)}
-.kicker{font-family:var(--head);font-size:16px;font-weight:600;color:var(--teal);margin-bottom:12px}
+.kicker{font-family:var(--head);font-size:16px;font-weight:600;color:var(--gold);margin-bottom:12px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font-family:var(--head);font-weight:600;font-size:16px;border:1.5px solid var(--line);color:var(--ink);background:transparent;transition:background .2s,border-color .2s,transform .2s}
 .btn:hover{text-decoration:none;border-color:var(--teal);transform:translateY(-1px)}
 .btn.main{background:var(--teal);border-color:var(--teal);color:#06201d}
