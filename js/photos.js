@@ -78,7 +78,7 @@
 }
 
 {
-  // full screen viewer for the photography page; without JS each tile still links to the original file
+  // full screen viewer for the photo pages and the JPL photos on the research page; without JS each tile still links to the original file
   const lb = document.querySelector('.lb');
   const img = lb.querySelector('img');
   const cap = lb.querySelector('.cap');
@@ -87,11 +87,11 @@
 
   const show = () => {
     const a = set[i];
-    const sec = a.closest('.ps');
+    const g = a.closest('.pg, .jg');
     img.src = a.getAttribute('href');
     img.alt = a.querySelector('img').alt;
     full.href = a.getAttribute('href');
-    cap.textContent = sec.querySelector('h2').textContent + '  ·  ' + (i + 1) + ' / ' + set.length;
+    cap.textContent = (g.dataset.cap || a.closest('.ps').querySelector('h2').textContent) + '  ·  ' + (i + 1) + ' / ' + set.length;
     // warm the neighbours
     for (const d of [1, -1]) {
       const n = set[(i + d + set.length) % set.length];
@@ -100,7 +100,7 @@
   };
   const open = a => {
     last = a;
-    set = [...a.closest('.pg').querySelectorAll('a')];
+    set = [...a.closest('.pg, .jg').querySelectorAll('a')];
     i = set.indexOf(a);
     lb.classList.add('open');
     document.body.classList.add('lbo');
@@ -115,7 +115,7 @@
   };
   const step = d => { i = (i + d + set.length) % set.length; show(); };
 
-  for (const a of document.querySelectorAll('.pg > a')) {
+  for (const a of document.querySelectorAll('.pg > a, .jg > a')) {
     a.addEventListener('click', e => { e.preventDefault(); open(a); });
   }
   lb.querySelector('.x').addEventListener('click', close);
