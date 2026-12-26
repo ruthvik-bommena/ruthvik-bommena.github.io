@@ -1,6 +1,6 @@
-# ruthvik-bommena.github.io
+# ruthvikbommena.com
 
-Personal website of Ruthvik Bommena, served by GitHub Pages at https://ruthvik-bommena.github.io.
+Personal website of Ruthvik Bommena, served by GitHub Pages at https://ruthvikbommena.com.
 
 The site is plain HTML, CSS and JavaScript with no build step and no Jekyll (the `.nojekyll` file turns Jekyll off). Edit the files directly and push to `main`.
 
