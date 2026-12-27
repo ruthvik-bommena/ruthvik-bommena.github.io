@@ -99,3 +99,8 @@ figcaption{font-size:14.5px;color:var(--dim);margin-top:10px;line-height:1.5}
 .links a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;color:var(--soft);font-size:15px}
 .links a:hover{color:var(--ink);border-color:var(--teal);text-decoration:none}
 .links svg{width:17px;height:17px;fill:currentColor}
+/* icon links */
+.links.ic a{width:46px;height:46px;padding:0;justify-content:center}
+.links.ic svg{width:20px;height:20px}
+.links.ic a:hover,.links.ic a:focus-visible{color:var(--b);border-color:var(--b)}
+/* end icon links */
